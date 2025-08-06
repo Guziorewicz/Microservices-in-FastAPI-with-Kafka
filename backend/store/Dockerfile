@@ -14,4 +14,4 @@ COPY ./app /code/app
 
 ENV MONGO_URI=mongodb://root:paSwort@mongo_mc_svc:27017/admin
 
-CMD ["fastapi", "run", "app/main.py", "--port", "8000"]
+CMD ["fastapi", "run", "app/main.py", "--port", "8000", "--reload"]

@@ -20,7 +20,6 @@ db = client["items"]
 
 # Init db
 def get_db() -> Database:
-    from main import db
     return db
 
 
@@ -29,15 +28,15 @@ class Reservation(BaseModel):
     nr_order: int
     amount: int
 
-class Orders(BaseModel):
+class Items(BaseModel):
     item_id: int
     stock: int
     reservation : List[Reservation]
 
 # Test get Items
-@app.get('/items/', response_model = List[Order], status_code=200)
+@app.get('/items/', response_model = List[Items], status_code=200)
 async def get_items(db: Database = Depends(get_db)):
-    res = db.items.find()
+    res = list(db.items.find())
     if not res:
         raise HTTPException(status_code=404, detail="Not found")
     for doc in res:
