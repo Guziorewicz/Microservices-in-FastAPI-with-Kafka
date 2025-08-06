@@ -1,0 +1,12 @@
+.terraform.lock.hcl
+.terraform/
+read.md
+terraform.tfstate
+terraform.tfstate.backup
+backend/store/__pycache__/*
+backend/store/app/__pycache__/*
+backend/store/.venv/*
+
+backend/warehouse/__pycache__/*
+backend/warehouse/app/__pycache__/*
+backend/warehouse/.venv
